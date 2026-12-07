@@ -15,7 +15,8 @@ counts its domino tilings in two independent ways:
   B. the absolute value of a Kasteleyn determinant of T_n (exact integers, Bareiss).
 
 As a third, separate check it evaluates Di Francesco's own Lindstrom-Gessel-Viennot
-determinant (his Theorems 1.2 and 3.3):
+determinant (his Theorem 1.2 = Theorem 3.4, with the generating function of his
+Theorem 3.3; the transpose of his [u^i v^j] matrix, so the same determinant):
 
   C. det_{0<=i,j<=n-1} [v^i u^j] (1+u) / (1 - v - 4uv - u^2 v + u^2 v^2).
 
@@ -177,7 +178,7 @@ def lgv_matrix(n):
 
 
 def count_lgv(n):
-    """Method C: Di Francesco's determinant (his Theorems 1.2 and 3.3)."""
+    """Method C: Di Francesco's determinant (his Theorem 1.2 = 3.4; entries from Thm 3.3)."""
     return bareiss_det(lgv_matrix(n))
 
 
@@ -203,7 +204,7 @@ def self_test():
               ("3x3 rectangle", rect(3, 3), 0)]
     cases += [("Aztec diamond of order %d" % k, aztec_diamond(k), 2 ** (k * (k + 1) // 2))
               for k in range(1, 7)]                      # Elkies-Kuperberg-Larsen-Propp
-    # a 4x4 board with its central 2x2 block removed: the 8-cell ring has 2 tilings;
+    # a 4x4 board with its central 2x2 block removed: the 12-cell ring has 2 tilings;
     # it is not simply connected, so only the transfer count is expected to match
     ring = rect(4, 4) - {(1, 1), (1, 2), (2, 1), (2, 2)}
     for name, cells, want in cases:
